@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .main {
+            width: 100vw;
+            height: 100vh;
+            background-color: rgb(22 22 22);
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+            display: flex;
+        }
+        .modal--popup {
+            width: 80%;
+            height: 60%;
+            border-radius: 20px;
+            padding: 20px 8px;
+            background-color: aliceblue;
+            position: relative;
+        }
+        .correct__answer {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: green;
+            border-radius: 50%;
+            height: 40px;
+            width: 40px;
+            color: white;
+            text-align: center;
+            align-items: center;
+            display: flex;
+            justify-content: center;
+        }
+        .answers {
+            display: grid;
+            text-align: left;
+            grid-template-columns: repeat(2, 1fr);
+            row-gap: 60px;
+            margin-top: 2rem;
+            border: solid 2px black;
+            border-radius: 20px;
+            padding: 20px;
+        }
+        .submit {
+            position: absolute;
+            bottom: 20px;
+            left: 25%;
+            width: 50%;
+            border-radius: 20px;
+            padding: 8px;
+            color: white;
+            background-color: green;
+            border: 1px solid;
+            cursor: pointer;
+        }
+        .submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .error {
+            color: red;
+            font-weight: 900;
+            min-height: 1.2em;
+            margin-top: 10px;
+            display: none;
+        }
+        .question {
+            margin-top: 2rem;
+            font-size: 1.25rem;
+        }
+        .prize {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            background: rgb(22 22 22);
+            color: white;
+        }
+        .prize img {
+            max-width: 90vw;
+            max-height: 80vh;
+            width: auto;
+            height: auto;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <main class="main">
+        <div class="modal--popup">
+            <form class="form-brat">
+
+                <h1 class="number__question">номер вопроса</h1>
+                <p class="correct__answer">1/10</p>
+                <p class="question">вопрос</p>
+                <p class="error"></p>
+
+                <div class="answers">
+                    <label class="option">
+                        <input type="radio" name="answer" value="a" required>
+                        <span class="answer">1</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="answer" value="b" required>
+                        <span class="answer">2</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="answer" value="c" required>
+                        <span class="answer">3</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="answer" value="d" required>
+                        <span class="answer">4</span>
+                    </label>
+                </div>
+                <button class="submit" type="submit">Ответить</button>
+            </form>
+        </div>
+    </main>
+
+    <script>
+const questions = [
+    {
+        question: "Если бы ты родился 10 лет назад, сколько тебе было бы сейчас лет?",
+        options: { a: "23", b: "13", c: "10", d: "20" },
+        answer: "c"
+    },
+    {
+        question: "Сколько будет 2 + 2, если один из них ушёл?",
+        options: { a: "2", b: "3", c: "4", d: "0" },
+        answer: "b"
+    },
+    {
+        question: "Что тяжелее: килограмм ваты или килограмм железа?",
+        options: { a: "Вата", b: "Железо", c: "Одинаково", d: "Зависит от настроения" },
+        answer: "c"
+    },
+    {
+        question: "Какого цвета красный карандаш?",
+        options: { a: "Красный", b: "Синий", c: "Зелёный", d: "Прозрачный" },
+        answer: "a"
+    },
+    {
+        question: "Сколько месяцев в году имеют 28 дней?",
+        options: { a: "1", b: "2", c: "12", d: "6" },
+        answer: "c"
+    },
+    {
+        question: "Если петух снесёт яйцо на крыше, в какую сторону оно упадёт?",
+        options: { a: "Вправо", b: "Влево", c: "Вниз", d: "Петухи не несут яйца" },
+        answer: "d"
+    },
+    {
+        question: "Что было раньше: курица или яйцо?",
+        options: { a: "Курица", b: "Яйцо", c: "Одновременно", d: "Никто не знает" },
+        answer: "d"
+    },
+    {
+        question: "Сколько будет 5 × 0?",
+        options: { a: "5", b: "0", c: "50", d: "Бесконечность" },
+        answer: "b"
+    },
+    {
+        question: "Кто победит: кит или слон, если они встретятся в пустыне?",
+        options: { a: "Кит", b: "Слон", c: "Никто", d: "Они не встретятся" },
+        answer: "d"
+    },
+    {
+        question: "Что нужно сделать, если ты проиграл?",
+        options: { a: "Сказать тима бомжи", b: "До следующего порожения", c: "Ничего", d: "Пойти спать" },
+        answer: "b"
+    }
+];
+
+        const form = document.querySelector('.form-brat');
+        const counter = form.querySelector('.correct__answer');
+        const answer = [...document.querySelectorAll('.answer')];
+        const inputs = [...form.querySelectorAll('input[name="answer"]')];
+        const btn = form.querySelector('.submit');
+        const question = form.querySelector('.question');
+        const errorEl = form.querySelector('.error');
+        const main = document.querySelector('.main');
+
+        let score = 0;
+        let current = 0;
+        let finished = false;
+
+        function render() {
+            const q = questions[current];
+
+            form.querySelector('.number__question').textContent = `Вопрос ${current + 1}`;
+            counter.textContent = `${current + 1}/${questions.length}`;
+            question.textContent = q.question;
+
+            ['a', 'b', 'c', 'd'].forEach((key, i) => {
+                answer[i].textContent = q.options[key];
+            });
+
+            errorEl.textContent = '';
+            errorEl.style.display = 'none';
+
+            inputs.forEach(inp => { inp.checked = false; });
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (finished) return;
+
+            const checked = form.querySelector('input[name="answer"]:checked');
+            if (!checked) return;
+
+            const q = questions[current];
+            const isCorrect = checked.value === q.answer;
+
+            errorEl.style.display = 'block';
+
+            if (isCorrect) {
+                score++;
+                errorEl.textContent = 'Правильно!';
+                errorEl.style.color = 'green';
+            } else {
+                errorEl.innerHTML = `Неправильно<br>Правильный ответ: ${q.options[q.answer]}`;
+                errorEl.style.color = 'red';
+            }
+
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.disabled = false;
+                current++;
+
+                if (current >= questions.length) {
+                    finished = true;
+
+                    const total = questions.length;
+                    let verdict = '';
+
+                    if (score === 10) verdict = 'Ты гений!';
+                    else if (score >= 8) verdict = 'Ты умный!';
+                    else if (score >= 6) verdict = 'Неплохо, но мог бы лучше.';
+                    else if (score >= 4) verdict = 'Средне.';
+                    else if (score >= 2) verdict = 'Ты дебил...';
+                    else verdict = 'Ты дебил!!!';
+
+                    question.textContent = `Тест завершён. Ваш результат: ${score} из ${total}. ${verdict}`;
+                    counter.textContent = `${total}/${total}`;
+                    form.querySelector('.answers').style.display = 'none';
+                    errorEl.style.display = 'none';
+                    btn.textContent = 'К призу';
+                    btn.type = 'button';
+
+                    btn.onclick = () => {
+                        main.innerHTML = `
+                            <div class="prize">
+                                <h1>Приз в этой коробке</h1>
+                                <img src="picture.jpg" alt="Приз">
+                            </div>
+                        `;
+                    };
+                } else {
+                    render();
+                }
+            }, 1200);
+        });
+
+        render();
+    </script>
+</body>
+</html>
